@@ -1,0 +1,40 @@
+{
+  "name": "restaurant-pos-backend",
+  "version": "1.0.0",
+  "description": "Restaurant POS Backend",
+  "main": "src/app.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "build:win": "pkg . --targets node18-win-x64 --output dist/restaurant-pos.exe",
+    "copy-frontend": "cp -r ../frontend/dist/* public/"
+  },
+  "dependencies": {
+    "axios": "^1.6.2",
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^12.2.0",
+    "body-parser": "^2.2.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.1.5",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mssql": "^11.0.1",
+    "multer": "^1.4.5-lts.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2",
+    "pkg": "^5.8.1"
+  },
+  "pkg": {
+    "scripts": "src/**/*.js",
+    "assets": [
+      "public/**/*",
+      "database.db"
+    ],
+    "outputPath": "dist"
+  }
+}
